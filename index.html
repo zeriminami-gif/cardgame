@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>いちばん〇〇そうな人</title>
+<meta name="claude:search" content="スマホを回して遊ぶ日本語のパーティーカードゲーム。「いちばん〇〇そうな人」のお題を引いて本人に渡し、認めるかどうかを話す。恋愛のお題だけに絞ることもできる。">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#2f3e8f;--card:#fff;--ink:#1d2150;--on:#fff;--btn:#ffd23f;--love:#e8447a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171c42;--card:#262d63;--ink:#fff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171c42;--card:#262d63;--ink:#fff}
+*{box-sizing:inherit}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--on);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px}
+h1{font-size:20px;margin:0}
+#card{flex:1;width:100%;max-width:380px;min-height:260px;max-height:520px;background:var(--card);color:var(--ink);border:0;border-radius:24px;box-shadow:10px 10px 0 var(--btn);font:inherit;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:left;cursor:pointer}
+#card.love{box-shadow:10px 10px 0 var(--love)}
+#lead{font-size:18px}#q{font-size:32px;font-weight:800;line-height:1.35}
+#tip{min-height:3em;margin:0;text-align:center;font-size:15px;line-height:1.5}
+#draw{width:100%;max-width:380px;border:0;border-radius:99px;background:var(--btn);color:#1d2150;font-family:inherit;font-weight:700;font-size:20px;padding:16px;cursor:pointer}
+label{font-size:15px;display:flex;gap:8px;align-items:center}
+button:focus-visible,input:focus-visible{outline:3px solid var(--on);outline-offset:3px}
+</style>
+</head>
+<body>
+<h1>いちばん〇〇そうな人</h1>
+<button id="card" aria-live="polite"><span id="lead">タップして最初の1枚</span><span id="q">声に出さないで</span></button>
+<p id="tip">引いたら、いちばん当てはまる人にスマホを渡そう。</p>
+<button id="draw">カードを引く</button>
+<label><input type="checkbox" id="love">恋愛のお題だけにする</label>
+<script>
+const normal=["寝坊しそう", "既読スルーしそう", "終電を逃しそう", "こたつから出られなくそう", "推し活にお金を全部使いそう", "ライブで一番泣きそう", "カラオケでマイクを離さなそう", "締め切り直前まで寝かせそう", "一限を切りそう", "レポートを1分前に出しそう", "テスト前に「勉強してない」と言いそう", "バイト先で店長に気に入られそう", "飲み会の幹事を任されそう", "二次会まで残りそう", "割り勘を1円単位で計算しそう", "コンビニの新作をすぐ買いそう", "限定品に弱そう", "ポイ活に本気そう", "ガチャを回し続けそう", "福袋のために朝から並びそう", "ラーメン屋の行列に平気で並びそう", "深夜にコンビニへ行きそう", "傘を電車に忘れそう", "ICカードの残高不足で改札に止められそう", "渋谷駅で迷子になりそう", "電車で寝て終点まで行きそう", "満員電車に耐えられなそう", "温泉に何度も入りそう", "花見で場所取りを任されそう", "夏祭りに浴衣で来そう", "初詣でおみくじを引き直しそう", "占いを信じそう", "空気を読みすぎそう", "「大丈夫です」が口ぐせになっていそう", "本音と建前を使い分けそう", "行けたら行くと言って来なそう", "返事が「それな」ばかりになりそう", "天然と言われそう", "実は腹黒そう", "実は人見知りそう", "初対面でもすぐ仲良くなりそう", "一人焼肉を楽しめそう", "休日は一歩も外に出なそう", "部屋が散らかっていそう", "予定を分単位で立てそう", "遅刻の言い訳がうまそう", "道を聞かれやすそう", "キャッチに捕まりやすそう", "詐欺にひっかかりそう", "宝くじが当たっても黙っていそう", "節約上手そう", "給料日前に金欠になりそう", "いつの間にか貯金していそう", "社長になりそう", "公務員が似合いそう", "芸能界にスカウトされそう", "バズって有名になりそう", "突然海外に移住しそう", "田舎でのんびり暮らしそう", "ゾンビの世界で生き残りそう", "虫が出たら真っ先に逃げそう", "お化け屋敷で叫びそう", "笑いのツボが浅そう", "涙もろそう", "怒ると一番怖そう", "頑固そう", "世話焼きそう", "秘密を守ってくれそう", "噂を一番早く知っていそう", "うっかりネタバレしそう", "ダジャレを言いそう", "酔うとよくしゃべりそう", "料理を焦がしそう", "植物を枯らしそう", "スマホの充電がいつも切れていそう", "写真の加工に時間をかけそう", "裏アカを持っていそう", "急に髪型を変えそう", "急に連絡が取れなくなりそう", "おじいちゃんおばあちゃんになっても元気そう"];
+const love=["元恋人が多そう", "恋愛経験が豊富そう", "一番モテそう", "一目ぼれしそう", "恋をすると周りが見えなくなりそう", "片思いを何年も続けそう", "自分から告白しそう", "告白されても気づかなそう", "嫉妬しても平気なふりをしそう", "元恋人と友達でいそう", "思わせぶりが上手そう", "好きな人には即レスしそう", "記念日を細かく覚えていそう", "クリスマス前に急いで恋人を作りそう", "バレンタインにたくさんもらいそう", "遠距離恋愛でも続きそう", "マッチングアプリを使いこなしそう", "失恋したら匂わせ投稿をしそう", "一番早く結婚しそう", "恋人ができても隠しそう","サークル内でこっそり付き合ってそう","元恋人とよりを戻しそう","恋人のスマホをこっそり見そう","恋人の前で赤ちゃん言葉になりそう","束縛が激しそう","年上キラーっぽそう","ファーストキスが一番早そう","人前でもいちゃつきそう","沼らせるのがうまそう","ダメな恋人にハマりそう"];
+let deck=[],last='';
+const $=id=>document.getElementById(id);
+function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){const l=mix(love),n=$('love').checked?[]:mix(normal);deck=[];while(l.length||n.length){if(n.length)deck.push(n.pop());if(l.length)deck.push(l.pop())}deck.reverse()}
+function draw(){
+if(!deck.length){build();if(deck[deck.length-1]===last)deck.unshift(deck.pop());}
+last=deck.pop();
+$('lead').textContent='この中でいちばん';
+$('q').textContent=last+'な人';
+$('card').classList.toggle('love',love.includes(last));
+$('tip').textContent='当てはまる人に渡そう。受け取った人はお題を読んで、「認める」か「認めない」かと理由をひとこと。'+(deck.length?'（残り'+deck.length+'枚）':'（これで最後。次はシャッフルします）');
+}
+$('card').onclick=$('draw').onclick=draw;
+$('love').onchange=()=>{build()};
+build();
+</script>
+</body>
+</html>
